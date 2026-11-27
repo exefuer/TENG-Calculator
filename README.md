@@ -79,8 +79,8 @@ app/src/main/java/com/tengwear/jisuanqi/
 1. 克隆仓库：
 
    ```bash
-   git clone https://github.com/lliiaannggyu/jisuanqi2.git
-   cd jisuanqi2
+   git clone https://github.com/exefuer/TENG-Calculator.git
+   cd TENG-Calculator
    ```
 
 2. 配置本地 SDK 路径。在项目根目录创建 `local.properties`（已被 `.gitignore` 忽略，不会提交）：
