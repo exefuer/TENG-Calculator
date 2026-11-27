@@ -20,6 +20,7 @@ import androidx.wear.compose.foundation.lazy.TransformingLazyColumnState
 import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.Button
 import androidx.wear.compose.material3.ButtonDefaults
+import androidx.wear.compose.material3.EdgeButton
 import androidx.wear.compose.material3.ListHeader
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.SurfaceTransformation
@@ -95,7 +96,23 @@ fun ExtensionScreen(
     AppScaffold {
         ScreenScaffold(
             scrollState = columnState,
-            timeText = { TimeText() }
+            timeText = { TimeText() },
+            edgeButton = {
+                EdgeButton(
+                    onClick = onDismiss,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = calcEqualsBg,
+                        contentColor = calcEqualsText
+                    )
+                ) {
+                    Text(
+                        text = "返回",
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Medium,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
         ) { contentPadding ->
             TransformingLazyColumn(
                 state = columnState,
@@ -156,26 +173,6 @@ fun ExtensionScreen(
                                 textAlign = TextAlign.Center
                             )
                         }
-                    }
-                }
-
-                item {
-                    Button(
-                        onClick = onDismiss,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .transformedHeight(this, transformationSpec),
-                        transformation = SurfaceTransformation(transformationSpec),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = calcEqualsBg,
-                            contentColor = calcEqualsText
-                        )
-                    ) {
-                        Text(
-                            text = "返回计算器",
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.Medium
-                        )
                     }
                 }
             }

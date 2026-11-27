@@ -97,6 +97,7 @@ fun AboutScreen(onDismiss: () -> Unit) {
                     InfoRow(label = "版本", value = "1.0.0")
                     InfoRow(label = "平台", value = "Wear OS")
                     InfoRow(label = "开发者", value = "TENG")
+                    InfoRow(label = "此版修改者", value = "EXEFUER")
                 }
 
                 Spacer(Modifier.height(10.dp))
