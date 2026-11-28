@@ -1,4 +1,4 @@
-# TENG计算器 (TENG Calculator)
+<img width="522" height="87" alt="image" src="https://github.com/user-attachments/assets/854070ba-1bca-4464-99ea-9b36ac1cce69" /><img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/af4711ad-1d2c-4d84-bc51-37ce1ba0d3d9" /># TENG计算器 (TENG Calculator)
 
 <p align="center">
   <b>一款运行在 Wear OS 智能手表上的科学计算器</b><br/>
@@ -30,7 +30,7 @@
 - **数字转中文**：数字与中文读数互转
 - **进制转换**：二进制 / 八进制 / 十进制 / 十六进制互转
 - **单位换算**：常见物理量单位转换
-- **化学工具**：元素周期表、化合价计算、化学方程式配平
+- **化学工具**：元素周期表、化合价计算、化学方程式配平、物质的量相关计算
 - **个性化设置**：显示缩放、震动反馈、滑动退出开关、扩展功能排序
 
 ## 技术栈
@@ -47,7 +47,7 @@
 ## 项目结构
 
 ```
-app/src/main/java/com/tengwear/jisuanqi/
+app/src/main/java/com/tengwear/calculator/
 ├── MainActivity.kt          # 入口 Activity，负责屏幕路由与转场动画
 ├── ui/                      # 所有 Compose 界面（各 Screen）
 │   ├── theme/               # 颜色、字体、主题
@@ -79,8 +79,8 @@ app/src/main/java/com/tengwear/jisuanqi/
 1. 克隆仓库：
 
    ```bash
-   git clone https://github.com/lliiaannggyu/jisuanqi2.git
-   cd jisuanqi2
+   git clone https://github.com/lliiaannggyu/TENG-Calculator.git
+   cd TENG-Calculator
    ```
 
 2. 配置本地 SDK 路径。在项目根目录创建 `local.properties`（已被 `.gitignore` 忽略，不会提交）：
