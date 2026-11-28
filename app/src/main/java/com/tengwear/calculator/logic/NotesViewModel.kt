@@ -1,12 +1,12 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
-import com.tengwear.jisuanqi.data.Note
-import com.tengwear.jisuanqi.data.NotesRepository
+import com.tengwear.calculator.data.Note
+import com.tengwear.calculator.data.NotesRepository
 
 class NotesViewModel(application: Application) : AndroidViewModel(application) {
 

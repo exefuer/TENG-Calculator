@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
@@ -63,9 +63,9 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
-import com.tengwear.jisuanqi.logic.CalculatorViewModel
-import com.tengwear.jisuanqi.logic.HistoryEntry
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.CalculatorViewModel
+import com.tengwear.calculator.logic.HistoryEntry
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 
 @Composable

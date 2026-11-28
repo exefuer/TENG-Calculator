@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -29,7 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.ui.theme.*
 
 data class KeyDef(val key: String, val label: String)
 

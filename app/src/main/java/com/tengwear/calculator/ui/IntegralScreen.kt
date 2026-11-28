@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -45,10 +45,10 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.ExpressionEvaluator
-import com.tengwear.jisuanqi.logic.IntegralResult
-import com.tengwear.jisuanqi.logic.IntegralSolver
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.ExpressionEvaluator
+import com.tengwear.calculator.logic.IntegralResult
+import com.tengwear.calculator.logic.IntegralSolver
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 
 private enum class IntegralStage { MAIN, EDIT_FX, EDIT_A, EDIT_B, RESULT }

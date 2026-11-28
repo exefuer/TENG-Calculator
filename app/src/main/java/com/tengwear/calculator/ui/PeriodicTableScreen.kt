@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -9,7 +9,6 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -69,9 +68,10 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.Element
-import com.tengwear.jisuanqi.logic.PeriodicElements
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.Element
+import com.tengwear.calculator.logic.PeriodicElements
+import com.tengwear.calculator.logic.ValenceData
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.roundToInt
@@ -722,6 +722,8 @@ private fun ElementRow(
                     accent = md_primary
                 )
             }
+            Spacer(Modifier.height(4.dp))
+            ValenceChip(atomicNumber = element.atomicNumber)
         }
     }
 }
@@ -746,6 +748,69 @@ private fun InfoChip(
             fontSize = 10.sp,
             fontWeight = FontWeight.Medium
         )
+    }
+}
+
+/**
+ * 元素化合价：正价用主题蓝、负价用主题粉，零价与无数据用弱化色。
+ * 数据来自 ValenceData，覆盖常见元素；其余元素显示「暂无数据」。
+ */
+@Composable
+private fun ValenceChip(atomicNumber: Int) {
+    val valences = ValenceData.of(atomicNumber)?.valences.orEmpty()
+    val positives = valences.filter { it > 0 }
+    val negatives = valences.filter { it < 0 }
+    val hasZero = valences.contains(0)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(percent = 50))
+            .background(md_tertiary.copy(alpha = 0.12f))
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(text = "化合价", color = md_onSurfaceVariant, fontSize = 10.sp)
+        Spacer(Modifier.width(6.dp))
+
+        if (valences.isEmpty()) {
+            Text(
+                text = "暂无数据",
+                color = md_onSurfaceVariant.copy(alpha = 0.6f),
+                fontSize = 10.sp
+            )
+        } else {
+            if (positives.isNotEmpty()) {
+                Text(
+                    text = positives.joinToString(" ") { "+$it" },
+                    color = md_primary,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1
+                )
+            }
+            if (negatives.isNotEmpty()) {
+                if (positives.isNotEmpty()) Spacer(Modifier.width(6.dp))
+                Text(
+                    text = negatives.joinToString(" ") { it.toString() },
+                    color = md_tertiary,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium,
+                    maxLines = 1
+                )
+            }
+            if (hasZero) {
+                if (positives.isNotEmpty() || negatives.isNotEmpty()) {
+                    Spacer(Modifier.width(6.dp))
+                }
+                Text(
+                    text = "0",
+                    color = md_onSurfaceVariant,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
+        }
     }
 }
 

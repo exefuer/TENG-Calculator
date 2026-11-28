@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,7 +28,7 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.ui.theme.*
 
 private data class MenuEntry(val id: String, val onClick: () -> Unit)
 
@@ -54,6 +54,7 @@ fun ExtensionScreen(
     onOpenNumberBase: () -> Unit,
     onOpenUnitConverter: () -> Unit,
     onOpenChemistry: () -> Unit,
+    onOpenChemCalc: () -> Unit,
     onOpenPeriodicTable: () -> Unit,
     onOpenValence: () -> Unit,
     onDismiss: () -> Unit
@@ -83,6 +84,7 @@ fun ExtensionScreen(
                     ExtensionItems.NUMBER_BASE -> onOpenNumberBase
                     ExtensionItems.UNIT_CONVERTER -> onOpenUnitConverter
                     ExtensionItems.CHEMISTRY -> onOpenChemistry
+                    ExtensionItems.CHEM_CALC -> onOpenChemCalc
                     ExtensionItems.PERIODIC_TABLE -> onOpenPeriodicTable
                     ExtensionItems.VALENCE -> onOpenValence
                     else -> ({})

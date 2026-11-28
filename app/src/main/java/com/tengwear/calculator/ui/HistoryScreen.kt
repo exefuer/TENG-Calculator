@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -47,9 +46,9 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.HistoryEntry
-import com.tengwear.jisuanqi.logic.HistoryGroup
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.HistoryEntry
+import com.tengwear.calculator.logic.HistoryGroup
+import com.tengwear.calculator.ui.theme.*
 
 @Composable
 fun HistoryScreen(

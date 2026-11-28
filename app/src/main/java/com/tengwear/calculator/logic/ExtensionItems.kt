@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 internal object ExtensionItems {
 
@@ -19,6 +19,7 @@ internal object ExtensionItems {
     const val NUMBER_BASE = "number_base"
     const val UNIT_CONVERTER = "unit_converter"
     const val CHEMISTRY = "chemistry"
+    const val CHEM_CALC = "chem_calc"
     const val PERIODIC_TABLE = "periodic_table"
     const val VALENCE = "valence"
     const val SCIENTIFIC_CALC = "scientific_calc"
@@ -30,7 +31,7 @@ internal object ExtensionItems {
         REGRESSION, SCIENTIFIC,
         SCIENTIFIC_CALC,
         NUMBER_CHINESE, NUMBER_BASE, UNIT_CONVERTER,
-        CHEMISTRY, PERIODIC_TABLE, VALENCE
+        CHEMISTRY, CHEM_CALC, PERIODIC_TABLE, VALENCE
     )
 
     private val titleMap: Map<String, String> = mapOf(
@@ -52,6 +53,7 @@ internal object ExtensionItems {
         NUMBER_BASE to "进制转换",
         UNIT_CONVERTER to "单位换算",
         CHEMISTRY to "化学配平",
+        CHEM_CALC to "化学计算",
         PERIODIC_TABLE to "元素周期表",
         VALENCE to "元素化合价"
     )
@@ -75,6 +77,7 @@ internal object ExtensionItems {
         NUMBER_BASE to "二 / 八 / 十 / 十六互转",
         UNIT_CONVERTER to "长度 / 重量 / 温度 / 面积 / 体积",
         CHEMISTRY to "配平化学反应方程式",
+        CHEM_CALC to "质量 · 体积 · 浓度",
         PERIODIC_TABLE to "查阅 118 种元素信息",
         VALENCE to "常见元素的正负价态"
     )

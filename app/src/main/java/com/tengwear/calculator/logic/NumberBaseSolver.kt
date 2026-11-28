@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 import java.math.BigInteger
 

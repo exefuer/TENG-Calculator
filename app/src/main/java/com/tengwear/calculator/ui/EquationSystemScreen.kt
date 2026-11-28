@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -40,9 +40,9 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
-import com.tengwear.jisuanqi.logic.SystemResult
-import com.tengwear.jisuanqi.logic.SystemSolver
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.SystemResult
+import com.tengwear.calculator.logic.SystemSolver
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 
 private enum class SystemMode { LIST, EDIT, RESULT }

@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -55,8 +55,8 @@ import androidx.wear.compose.material3.ButtonDefaults
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
-import com.tengwear.jisuanqi.logic.ExpressionEvaluator
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.ExpressionEvaluator
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor

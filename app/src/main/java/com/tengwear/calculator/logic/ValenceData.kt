@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 data class ValenceElement(
     val atomicNumber: Int,
@@ -81,4 +81,10 @@ object ValenceData {
         ValenceElement(82, "Pb", "铅", listOf(4, 2)),
         ValenceElement(92, "U",  "铀", listOf(6, 4))
     )
+
+    /** 按原子序数索引，供元素周期表等页面 O(1) 查询。 */
+    private val byAtomicNumber: Map<Int, ValenceElement> =
+        elements.associateBy { it.atomicNumber }
+
+    fun of(atomicNumber: Int): ValenceElement? = byAtomicNumber[atomicNumber]
 }

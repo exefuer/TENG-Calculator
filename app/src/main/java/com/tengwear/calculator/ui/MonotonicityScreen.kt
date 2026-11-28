@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -43,9 +43,9 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.MonotonicityResult
-import com.tengwear.jisuanqi.logic.MonotonicitySolver
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.MonotonicityResult
+import com.tengwear.calculator.logic.MonotonicitySolver
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 
 private enum class MonoMode { EDIT, RESULT }

@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -39,9 +39,9 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.NumberBaseResult
-import com.tengwear.jisuanqi.logic.NumberBaseSolver
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.NumberBaseResult
+import com.tengwear.calculator.logic.NumberBaseSolver
+import com.tengwear.calculator.ui.theme.*
 
 private enum class NBStage { EDIT, RESULT }
 

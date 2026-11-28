@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 /**
  * 元素化合价计算器。

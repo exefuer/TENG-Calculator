@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -39,10 +39,10 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.DataPoint
-import com.tengwear.jisuanqi.logic.RegressionResult
-import com.tengwear.jisuanqi.logic.RegressionSolver
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.DataPoint
+import com.tengwear.calculator.logic.RegressionResult
+import com.tengwear.calculator.logic.RegressionSolver
+import com.tengwear.calculator.ui.theme.*
 
 private enum class RegressionMode { LIST, EDIT, RESULT }
 

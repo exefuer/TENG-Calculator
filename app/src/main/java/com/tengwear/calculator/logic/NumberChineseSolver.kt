@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 data class NumberChineseResult(
     val lower: String,   // 中文小写

@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.data
+package com.tengwear.calculator.data
 
 data class FormulaTemplate(
     val id: Long,

@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 /**
  * 模板专用的变量提取 + 公式校验。

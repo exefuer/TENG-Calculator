@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui.theme
+package com.tengwear.calculator.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

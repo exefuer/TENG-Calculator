@@ -1,5 +1,6 @@
-package com.tengwear.jisuanqi
+package com.tengwear.calculator
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -30,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
@@ -40,36 +42,38 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.wear.compose.foundation.lazy.rememberTransformingLazyColumnState
 import androidx.wear.compose.material3.Text
-import com.tengwear.jisuanqi.logic.CalculatorViewModel
-import com.tengwear.jisuanqi.logic.SettingsViewModel
-import com.tengwear.jisuanqi.ui.AboutScreen
-import com.tengwear.jisuanqi.ui.CalculatorScreen
-import com.tengwear.jisuanqi.ui.ChemistryBalanceScreen
-import com.tengwear.jisuanqi.ui.DerivativeScreen
-import com.tengwear.jisuanqi.ui.EggScreen
-import com.tengwear.jisuanqi.ui.EquationSolverScreen
-import com.tengwear.jisuanqi.ui.EquationSystemScreen
-import com.tengwear.jisuanqi.ui.ExtensionScreen
-import com.tengwear.jisuanqi.ui.FunctionPlotScreen
-import com.tengwear.jisuanqi.ui.HistoryScreen
-import com.tengwear.jisuanqi.ui.InequalityScreen
-import com.tengwear.jisuanqi.ui.InequalitySystemScreen
-import com.tengwear.jisuanqi.ui.IntegralScreen
-import com.tengwear.jisuanqi.ui.MonotonicityScreen
-import com.tengwear.jisuanqi.ui.NotesScreen
-import com.tengwear.jisuanqi.ui.NumberBaseScreen
-import com.tengwear.jisuanqi.ui.NumberChineseScreen
-import com.tengwear.jisuanqi.ui.PeriodicTableScreen
-import com.tengwear.jisuanqi.ui.RegressionScreen
-import com.tengwear.jisuanqi.ui.ScientificCalcScreen
-import com.tengwear.jisuanqi.ui.ScientificNotationScreen
-import com.tengwear.jisuanqi.ui.SettingsOrderScreen
-import com.tengwear.jisuanqi.ui.SettingsScreen
-import com.tengwear.jisuanqi.ui.TemplatesScreen
-import com.tengwear.jisuanqi.ui.UnitConverterScreen
-import com.tengwear.jisuanqi.ui.ValenceScreen
-import com.tengwear.jisuanqi.ui.theme.JiSuanQiTheme
-import com.tengwear.jisuanqi.ui.theme.md_primary
+import com.tengwear.calculator.logic.CalculatorViewModel
+import com.tengwear.calculator.logic.RecentFeatures
+import com.tengwear.calculator.logic.SettingsViewModel
+import com.tengwear.calculator.ui.AboutScreen
+import com.tengwear.calculator.ui.CalculatorScreen
+import com.tengwear.calculator.ui.ChemistryBalanceScreen
+import com.tengwear.calculator.ui.ChemistryCalcScreen
+import com.tengwear.calculator.ui.DerivativeScreen
+import com.tengwear.calculator.ui.EggScreen
+import com.tengwear.calculator.ui.EquationSolverScreen
+import com.tengwear.calculator.ui.EquationSystemScreen
+import com.tengwear.calculator.ui.ExtensionScreen
+import com.tengwear.calculator.ui.FunctionPlotScreen
+import com.tengwear.calculator.ui.HistoryScreen
+import com.tengwear.calculator.ui.InequalityScreen
+import com.tengwear.calculator.ui.InequalitySystemScreen
+import com.tengwear.calculator.ui.IntegralScreen
+import com.tengwear.calculator.ui.MonotonicityScreen
+import com.tengwear.calculator.ui.NotesScreen
+import com.tengwear.calculator.ui.NumberBaseScreen
+import com.tengwear.calculator.ui.NumberChineseScreen
+import com.tengwear.calculator.ui.PeriodicTableScreen
+import com.tengwear.calculator.ui.RegressionScreen
+import com.tengwear.calculator.ui.ScientificCalcScreen
+import com.tengwear.calculator.ui.ScientificNotationScreen
+import com.tengwear.calculator.ui.SettingsOrderScreen
+import com.tengwear.calculator.ui.SettingsScreen
+import com.tengwear.calculator.ui.TemplatesScreen
+import com.tengwear.calculator.ui.UnitConverterScreen
+import com.tengwear.calculator.ui.ValenceScreen
+import com.tengwear.calculator.ui.theme.JiSuanQiTheme
+import com.tengwear.calculator.ui.theme.md_primary
 import kotlinx.coroutines.delay
 
 private const val SCREEN_CALCULATOR         = "calculator"
@@ -95,10 +99,21 @@ private const val SCREEN_NUMBER_CHINESE     = "number_chinese"
 private const val SCREEN_NUMBER_BASE        = "number_base"
 private const val SCREEN_UNIT_CONVERTER     = "unit_converter"
 private const val SCREEN_CHEMISTRY          = "chemistry"
+private const val SCREEN_CHEM_CALC          = "chem_calc"
 private const val SCREEN_PERIODIC_TABLE     = "periodic_table"
 private const val SCREEN_VALENCE            = "valence"
 private const val SCREEN_EGG_UPPER          = "egg_upper"
 private const val SCREEN_EGG_LOWER          = "egg_lower"
+
+/** 功能拓展里可以进入、也允许被小组件直接打开/记录的二级页面。 */
+private val FEATURE_SCREENS: Set<String> = setOf(
+    SCREEN_HISTORY, SCREEN_NOTES, SCREEN_TEMPLATES, SCREEN_PLOT,
+    SCREEN_EQUATION, SCREEN_SYSTEM, SCREEN_INEQUALITY, SCREEN_INEQUALITY_SYSTEM,
+    SCREEN_MONOTONICITY, SCREEN_DERIVATIVE, SCREEN_INTEGRAL, SCREEN_REGRESSION,
+    SCREEN_SCIENTIFIC, SCREEN_SCIENTIFIC_CALC, SCREEN_NUMBER_CHINESE,
+    SCREEN_NUMBER_BASE, SCREEN_UNIT_CONVERTER, SCREEN_CHEMISTRY,
+    SCREEN_CHEM_CALC, SCREEN_PERIODIC_TABLE, SCREEN_VALENCE
+)
 
 private fun screenDepth(screen: String): Int = when (screen) {
     SCREEN_CALCULATOR -> 0
@@ -139,6 +154,7 @@ private fun backTarget(screen: String): String = when (screen) {
     SCREEN_NUMBER_BASE       -> SCREEN_EXTENSION
     SCREEN_UNIT_CONVERTER    -> SCREEN_EXTENSION
     SCREEN_CHEMISTRY         -> SCREEN_EXTENSION
+    SCREEN_CHEM_CALC         -> SCREEN_EXTENSION
     SCREEN_PERIODIC_TABLE    -> SCREEN_EXTENSION
     SCREEN_VALENCE           -> SCREEN_EXTENSION
     SCREEN_EGG_UPPER         -> SCREEN_CHEMISTRY
@@ -148,27 +164,60 @@ private fun backTarget(screen: String): String = when (screen) {
 
 class MainActivity : ComponentActivity() {
 
+    /** 小组件点击后带进来的目标功能；消费后置空，允许再次点击同一个功能。 */
+    private var pendingFeature by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 只在真正新建时消费小组件参数；配置变更/进程恢复交给 rememberSaveable 的 screen。
+        pendingFeature = if (savedInstanceState == null) {
+            intent.getStringExtra(RecentFeatures.EXTRA_FEATURE)
+        } else {
+            null
+        }
         setContent {
             JiSuanQiTheme {
-                AppRoot(onFinish = { finish() })
+                AppRoot(
+                    pendingFeature = pendingFeature,
+                    onPendingFeatureConsumed = { pendingFeature = null },
+                    onFinish = { finish() }
+                )
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingFeature = intent.getStringExtra(RecentFeatures.EXTRA_FEATURE)
     }
 }
 
 @Composable
-private fun AppRoot(onFinish: () -> Unit) {
+private fun AppRoot(
+    pendingFeature: String?,
+    onPendingFeatureConsumed: () -> Unit,
+    onFinish: () -> Unit
+) {
     val settingsViewModel: SettingsViewModel = viewModel()
     val calcViewModel: CalculatorViewModel = viewModel()
+    val context = LocalContext.current
 
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
         calcViewModel.onAppBackground()
     }
 
+    val hasPendingFeature = pendingFeature?.let { it in FEATURE_SCREENS } == true
+
     var showIntro by remember {
-        mutableStateOf(!settingsViewModel.isFirstLaunchShown())
+        // 从小组件直接进入功能时不展示首次启动引导，避免多等 4 秒。
+        mutableStateOf(!hasPendingFeature && !settingsViewModel.isFirstLaunchShown())
+    }
+    LaunchedEffect(hasPendingFeature) {
+        if (hasPendingFeature) {
+            settingsViewModel.markFirstLaunchShown()
+            showIntro = false
+        }
     }
     if (showIntro) {
         FirstLaunchIntro(onDismiss = {
@@ -178,12 +227,27 @@ private fun AppRoot(onFinish: () -> Unit) {
         return
     }
 
-    var screen by rememberSaveable { mutableStateOf(SCREEN_CALCULATOR) }
+    var screen by rememberSaveable {
+        mutableStateOf(pendingFeature?.takeIf { it in FEATURE_SCREENS } ?: SCREEN_CALCULATOR)
+    }
     var plotExpression by rememberSaveable { mutableStateOf("sin(x)") }
     var plotXRange by rememberSaveable { mutableFloatStateOf(10f) }
 
     val extensionListState = rememberTransformingLazyColumnState()
+    val aboutListState = rememberTransformingLazyColumnState()
+    val settingsListState = rememberTransformingLazyColumnState()
     val pendingExit = remember { mutableStateOf(false) }
+
+    // 小组件点击：直接跳到对应功能页；消费后清空，允许再次打开同一个功能。
+    LaunchedEffect(pendingFeature) {
+        val feature = pendingFeature ?: return@LaunchedEffect
+        if (feature in FEATURE_SCREENS) {
+            pendingExit.value = false
+            if (feature == SCREEN_HISTORY) calcViewModel.commitSession()
+            screen = feature
+        }
+        onPendingFeatureConsumed()
+    }
 
     val currentScreenState = rememberUpdatedState(screen)
     val blockSwipeExitState = rememberUpdatedState(settingsViewModel.blockSwipeExit)
@@ -230,8 +294,16 @@ private fun AppRoot(onFinish: () -> Unit) {
         },
         label = "screen_transition"
     ) { currentScreen ->
+        // 进入任何一个功能拓展页都记一笔，供腕启小组件显示「最近使用」。
+        LaunchedEffect(currentScreen) {
+            if (currentScreen in FEATURE_SCREENS) {
+                RecentFeatures.record(context, currentScreen)
+            }
+        }
+
         when (currentScreen) {
             SCREEN_SETTINGS -> SettingsScreen(
+                columnState = settingsListState,
                 scaleFactor = settingsViewModel.scaleFactor,
                 hapticEnabled = settingsViewModel.hapticEnabled,
                 blockSwipeExit = settingsViewModel.blockSwipeExit,
@@ -266,6 +338,7 @@ private fun AppRoot(onFinish: () -> Unit) {
             )
 
             SCREEN_ABOUT -> AboutScreen(
+                columnState = aboutListState,
                 onDismiss = {
                     pendingExit.value = false
                     screen = SCREEN_SETTINGS
@@ -297,6 +370,7 @@ private fun AppRoot(onFinish: () -> Unit) {
                 onOpenNumberBase = { pendingExit.value = false; screen = SCREEN_NUMBER_BASE },
                 onOpenUnitConverter = { pendingExit.value = false; screen = SCREEN_UNIT_CONVERTER },
                 onOpenChemistry = { pendingExit.value = false; screen = SCREEN_CHEMISTRY },
+                onOpenChemCalc = { pendingExit.value = false; screen = SCREEN_CHEM_CALC },
                 onOpenPeriodicTable = { pendingExit.value = false; screen = SCREEN_PERIODIC_TABLE },
                 onOpenValence = { pendingExit.value = false; screen = SCREEN_VALENCE },
                 onDismiss = {
@@ -418,6 +492,10 @@ private fun AppRoot(onFinish: () -> Unit) {
                     pendingExit.value = false
                     screen = SCREEN_EGG_LOWER
                 }
+            )
+
+            SCREEN_CHEM_CALC -> ChemistryCalcScreen(
+                onDismiss = { pendingExit.value = false; screen = SCREEN_EXTENSION }
             )
 
             SCREEN_PERIODIC_TABLE -> PeriodicTableScreen(

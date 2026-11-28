@@ -10,6 +10,8 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
+    includeBuild("cnwearoverlay")
+
 }
 
 dependencyResolutionManagement {

@@ -1,12 +1,12 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
-import com.tengwear.jisuanqi.data.FormulaTemplate
-import com.tengwear.jisuanqi.data.TemplatesRepository
+import com.tengwear.calculator.data.FormulaTemplate
+import com.tengwear.calculator.data.TemplatesRepository
 import org.json.JSONArray
 import org.json.JSONObject
 

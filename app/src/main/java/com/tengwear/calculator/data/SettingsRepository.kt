@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.data
+package com.tengwear.calculator.data
 
 import android.content.Context
 import androidx.core.content.edit

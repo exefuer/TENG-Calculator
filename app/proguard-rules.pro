@@ -16,8 +16,12 @@
 -dontwarn androidx.wear.**
 
 # ===== 保留你的数据类 =====
--keep class com.tengwear.jisuanqi.logic.** { *; }
--keep class com.tengwear.jisuanqi.data.** { *; }
+-keep class com.tengwear.calculator.logic.** { *; }
+-keep class com.tengwear.calculator.data.** { *; }
+
+# ===== 腕启小组件协议库 =====
+-keep class com.exefuer.wearlauncher.widgetapi.** { *; }
+-keep class com.tengwear.calculator.widget.** { *; }
 
 # ===== 保留 Kotlin 协程 =====
 -dontwarn kotlinx.coroutines.**

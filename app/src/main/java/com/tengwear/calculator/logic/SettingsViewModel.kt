@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.logic
+package com.tengwear.calculator.logic
 
 import android.app.Application
 import androidx.compose.runtime.getValue
@@ -6,7 +6,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
-import com.tengwear.jisuanqi.data.SettingsRepository
+import com.tengwear.calculator.data.SettingsRepository
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -113,7 +113,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
             "regression", "scientific",
             "scientific_calc",
             "number_chinese", "number_base", "unit_converter",
-            "chemistry", "periodic_table"
+            "chemistry", "chem_calc", "periodic_table"
         )
     }
 }

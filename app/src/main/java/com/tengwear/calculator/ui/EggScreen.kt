@@ -1,6 +1,6 @@
 @file:Suppress("SpellCheckingInspection")
 
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,7 +34,7 @@ import androidx.wear.compose.material3.AppScaffold
 import androidx.wear.compose.material3.ScreenScaffold
 import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.ui.theme.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI

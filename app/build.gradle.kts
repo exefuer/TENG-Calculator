@@ -2,15 +2,16 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
+    id("cc.star0.wear.lib.cnwearoverlay")
 }
 
 android {
-    namespace = "com.tengwear.jisuanqi"
-    compileSdk = 35
+    namespace = "com.tengwear.calculator"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.tengwear.jisuanqi"
-        minSdk = 25
+        applicationId = "com.tengwear.calculator"
+        minSdk = 29
         targetSdk = 35
         versionCode = 2
         versionName = "2.0"
@@ -55,6 +56,9 @@ kotlin {
 }
 
 dependencies {
+    // ===== 腕启小组件协议库 =====
+    implementation(files("libs/widget-api-release.aar"))
+
     // ===== SplashScreen 兜底（避免模板残留引用报错） =====
     implementation("androidx.core:core-splashscreen:1.0.1")
 

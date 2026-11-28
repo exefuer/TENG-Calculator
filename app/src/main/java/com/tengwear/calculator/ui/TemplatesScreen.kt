@@ -1,6 +1,6 @@
 @file:Suppress("SpellCheckingInspection")
 
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -45,9 +45,9 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.data.FormulaTemplate
-import com.tengwear.jisuanqi.logic.TemplatesViewModel
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.data.FormulaTemplate
+import com.tengwear.calculator.logic.TemplatesViewModel
+import com.tengwear.calculator.ui.theme.*
 
 private sealed interface TemplatesPage {
     object Home : TemplatesPage

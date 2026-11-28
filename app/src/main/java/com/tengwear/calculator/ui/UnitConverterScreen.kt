@@ -1,4 +1,4 @@
-package com.tengwear.jisuanqi.ui
+package com.tengwear.calculator.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
@@ -46,9 +45,9 @@ import androidx.wear.compose.material3.Text
 import androidx.wear.compose.material3.TimeText
 import androidx.wear.compose.material3.lazy.rememberTransformationSpec
 import androidx.wear.compose.material3.lazy.transformedHeight
-import com.tengwear.jisuanqi.logic.UnitConverterResult
-import com.tengwear.jisuanqi.logic.UnitConverterSolver
-import com.tengwear.jisuanqi.ui.theme.*
+import com.tengwear.calculator.logic.UnitConverterResult
+import com.tengwear.calculator.logic.UnitConverterSolver
+import com.tengwear.calculator.ui.theme.*
 import kotlin.math.abs
 
 private enum class UCStage { EDIT, RESULT }
